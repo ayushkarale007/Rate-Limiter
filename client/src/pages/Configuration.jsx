@@ -36,7 +36,8 @@ export default function Configuration() {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const hasChanges = original && JSON.stringify(form) !== JSON.stringify(original);
+  const hasChanges =
+    original && JSON.stringify(form) !== JSON.stringify(original);
 
   const handleSave = async () => {
     setSaving(true);
@@ -120,7 +121,9 @@ export default function Configuration() {
               max={1000}
               step={0.01}
               value={form.refillRate}
-              onChange={(e) => handleChange("refillRate", Number(e.target.value))}
+              onChange={(e) =>
+                handleChange("refillRate", Number(e.target.value))
+              }
               className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
             />
             <p className="text-xs text-gray-400 mt-1">
@@ -138,7 +141,9 @@ export default function Configuration() {
               min={1}
               max={3600}
               value={form.timeFrameSec}
-              onChange={(e) => handleChange("timeFrameSec", Number(e.target.value))}
+              onChange={(e) =>
+                handleChange("timeFrameSec", Number(e.target.value))
+              }
               className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
             />
             <p className="text-xs text-gray-400 mt-1">
@@ -218,24 +223,39 @@ export default function Configuration() {
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
           <div className="bg-blue-50 rounded-lg p-4">
-            <p className="text-xs text-blue-600 font-medium mb-1">Bucket Size</p>
+            <p className="text-xs text-blue-600 font-medium mb-1">
+              Bucket Size
+            </p>
             <p className="text-xl font-bold text-blue-800">{form.capacity}</p>
           </div>
           <div className="bg-green-50 rounded-lg p-4">
-            <p className="text-xs text-green-600 font-medium mb-1">Refill Rate</p>
-            <p className="text-xl font-bold text-green-800">{tokensPerMinute}/min</p>
+            <p className="text-xs text-green-600 font-medium mb-1">
+              Refill Rate
+            </p>
+            <p className="text-xl font-bold text-green-800">
+              {tokensPerMinute}/min
+            </p>
           </div>
           <div className="bg-amber-50 rounded-lg p-4">
-            <p className="text-xs text-amber-600 font-medium mb-1">Time Frame</p>
-            <p className="text-xl font-bold text-amber-800">{form.timeFrameSec}s</p>
+            <p className="text-xs text-amber-600 font-medium mb-1">
+              Time Frame
+            </p>
+            <p className="text-xl font-bold text-amber-800">
+              {form.timeFrameSec}s
+            </p>
           </div>
           <div className="bg-purple-50 rounded-lg p-4">
-            <p className="text-xs text-purple-600 font-medium mb-1">Algorithm</p>
-            <p className="text-lg font-bold text-purple-800">{form.algorithm}</p>
+            <p className="text-xs text-purple-600 font-medium mb-1">
+              Algorithm
+            </p>
+            <p className="text-lg font-bold text-purple-800">
+              {form.algorithm}
+            </p>
           </div>
         </div>
         <p className="text-xs text-gray-400 mt-3">
-          Saving will reset all active buckets and counters so the new settings apply immediately.
+          Saving will reset all active buckets and counters so the new settings
+          apply immediately.
         </p>
       </section>
     </div>

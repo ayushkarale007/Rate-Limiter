@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Zap, Settings2, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  LayoutDashboard,
+  Zap,
+  Settings2,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },

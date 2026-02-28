@@ -9,14 +9,22 @@ export function getConfig() {
 
 export function updateConfig(newSettings) {
   const prev = { ...settings };
-  if (newSettings.capacity != null) settings.capacity = Number(newSettings.capacity);
-  if (newSettings.refillRate != null) settings.refillRate = Number(newSettings.refillRate);
-  if (newSettings.timeFrameSec != null) settings.timeFrameSec = Number(newSettings.timeFrameSec);
-  if (newSettings.algorithm != null) settings.algorithm = String(newSettings.algorithm);
-  if (newSettings.staleTTL != null) settings.staleTTL = Number(newSettings.staleTTL);
+  if (newSettings.capacity != null)
+    settings.capacity = Number(newSettings.capacity);
+  if (newSettings.refillRate != null)
+    settings.refillRate = Number(newSettings.refillRate);
+  if (newSettings.timeFrameSec != null)
+    settings.timeFrameSec = Number(newSettings.timeFrameSec);
+  if (newSettings.algorithm != null)
+    settings.algorithm = String(newSettings.algorithm);
+  if (newSettings.staleTTL != null)
+    settings.staleTTL = Number(newSettings.staleTTL);
 
   // If capacity or refill changed, reset all buckets so new limits apply immediately
-  if (prev.capacity !== settings.capacity || prev.refillRate !== settings.refillRate) {
+  if (
+    prev.capacity !== settings.capacity ||
+    prev.refillRate !== settings.refillRate
+  ) {
     buckets.clear();
     stats.totalAllowed = 0;
     stats.totalRejected = 0;
