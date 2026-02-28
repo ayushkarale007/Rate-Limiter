@@ -14,7 +14,7 @@ const navItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/configuration", label: "Configuration", icon: Settings2 },
   { to: "/load-testing", label: "Load Testing", icon: Zap },
-  { to: "/api-keys", label: "API Keys", icon: KeyRound },
+  //{ to: "/api-keys", label: "API Keys", icon: KeyRound },
 ];
 
 export default function Sidebar({ collapsed, onToggle }) {

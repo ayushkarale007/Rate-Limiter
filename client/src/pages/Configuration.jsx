@@ -3,7 +3,7 @@ import { Search, Plus, Sparkles, Trash2, Pencil } from "lucide-react";
 
 const API_BASE = "/api";
 
-const ALGORITHM_OPTIONS = ["Token Bucket", "Sliding Window", "Fixed Window", "Leaky Bucket"];
+const ALGORITHM_OPTIONS = ["Token Bucket", "Sliding Window"];
 
 export default function Configuration() {
   // ── Global Defaults ──
