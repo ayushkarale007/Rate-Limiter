@@ -8,7 +8,9 @@ export default function StatusBanner({ connected = false }) {
     >
       {connected ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
       <span>
-        {connected ? "Connected to backend" : "Disconnected — is the backend running?"}
+        {connected
+          ? "Connected to backend"
+          : "Disconnected — is the backend running?"}
       </span>
       <span
         className={`ml-1 px-2 py-0.5 rounded text-xs font-semibold

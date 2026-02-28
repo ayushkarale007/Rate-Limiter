@@ -24,7 +24,12 @@ export default function LoadTesting() {
       };
       setLog((prev) => [entry, ...prev].slice(0, 50));
     } catch {
-      setLog((prev) => [{ time: Date.now(), status: 0, message: "Network error" }, ...prev].slice(0, 50));
+      setLog((prev) =>
+        [
+          { time: Date.now(), status: 0, message: "Network error" },
+          ...prev,
+        ].slice(0, 50),
+      );
     }
   };
 
@@ -58,12 +63,15 @@ export default function LoadTesting() {
               tokensRemaining: data.data?.tokensRemaining ?? null,
             },
             ...prev,
-          ].slice(0, 50)
+          ].slice(0, 50),
         );
       } catch {
         errors++;
         setLog((prev) =>
-          [{ time: Date.now(), status: 0, message: "Network error" }, ...prev].slice(0, 50)
+          [
+            { time: Date.now(), status: 0, message: "Network error" },
+            ...prev,
+          ].slice(0, 50),
         );
       }
 
@@ -95,7 +103,9 @@ export default function LoadTesting() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Controls */}
         <section className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-gray-900 mb-5">Test Controls</h2>
+          <h2 className="text-base font-semibold text-gray-900 mb-5">
+            Test Controls
+          </h2>
 
           {/* Single Request */}
           <button
@@ -109,8 +119,12 @@ export default function LoadTesting() {
           {/* Burst Controls */}
           <div className="mb-4">
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-sm font-medium text-gray-700">Burst Count</label>
-              <span className="text-sm font-semibold text-gray-900">{burstCount}</span>
+              <label className="text-sm font-medium text-gray-700">
+                Burst Count
+              </label>
+              <span className="text-sm font-semibold text-gray-900">
+                {burstCount}
+              </span>
             </div>
             <input
               type="range"
@@ -121,7 +135,9 @@ export default function LoadTesting() {
               className="w-full"
               disabled={running}
             />
-            <p className="text-xs text-gray-400 mt-1">Number of rapid sequential requests</p>
+            <p className="text-xs text-gray-400 mt-1">
+              Number of rapid sequential requests
+            </p>
           </div>
 
           {running ? (
@@ -159,7 +175,9 @@ export default function LoadTesting() {
 
         {/* Results */}
         <section className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-gray-900 mb-4">Results</h2>
+          <h2 className="text-base font-semibold text-gray-900 mb-4">
+            Results
+          </h2>
           {results ? (
             <div className="grid grid-cols-2 gap-3 text-sm mb-6">
               <div className="bg-gray-50 rounded-lg p-3">
@@ -186,7 +204,9 @@ export default function LoadTesting() {
           )}
 
           {/* Request Log */}
-          <h3 className="text-sm font-semibold text-gray-900 mb-2">Request Log</h3>
+          <h3 className="text-sm font-semibold text-gray-900 mb-2">
+            Request Log
+          </h3>
           <div className="max-h-[260px] overflow-y-auto space-y-1.5">
             {log.length === 0 ? (
               <p className="text-xs text-gray-400">No requests sent yet.</p>
@@ -200,7 +220,9 @@ export default function LoadTesting() {
                       : "bg-red-50 text-red-700"
                   }`}
                 >
-                  <span className="font-medium truncate mr-2">{entry.message}</span>
+                  <span className="font-medium truncate mr-2">
+                    {entry.message}
+                  </span>
                   <span className="opacity-60 whitespace-nowrap">
                     {new Date(entry.time).toLocaleTimeString()}
                   </span>

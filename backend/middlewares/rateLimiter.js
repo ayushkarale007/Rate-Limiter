@@ -1,6 +1,29 @@
 import config from "../config/index.js";
 
-const { capacity, refillRate, cleanupInterval, staleTTL } = config.rateLimit;
+// ─── Mutable settings (can be changed at runtime via /api/config) ────────────
+let settings = { ...config.rateLimit };
+
+export function getConfig() {
+  return { ...settings };
+}
+
+export function updateConfig(newSettings) {
+  const prev = { ...settings };
+  if (newSettings.capacity != null) settings.capacity = Number(newSettings.capacity);
+  if (newSettings.refillRate != null) settings.refillRate = Number(newSettings.refillRate);
+  if (newSettings.timeFrameSec != null) settings.timeFrameSec = Number(newSettings.timeFrameSec);
+  if (newSettings.algorithm != null) settings.algorithm = String(newSettings.algorithm);
+  if (newSettings.staleTTL != null) settings.staleTTL = Number(newSettings.staleTTL);
+
+  // If capacity or refill changed, reset all buckets so new limits apply immediately
+  if (prev.capacity !== settings.capacity || prev.refillRate !== settings.refillRate) {
+    buckets.clear();
+    stats.totalAllowed = 0;
+    stats.totalRejected = 0;
+    stats.recentLog = [];
+  }
+  return getConfig();
+}
 
 // ─── In-memory bucket store ──────────────────────────────────────────────────
 const buckets = new Map();
@@ -18,12 +41,13 @@ const MAX_LOG_SIZE = 50;
  * Rate-limiter middleware using the Token Bucket algorithm.
  *
  * Each client IP gets a bucket that:
- *   - Starts with `capacity` tokens.
- *   - Refills at `refillRate` tokens/second, capped at `capacity`.
+ *   - Starts with `settings.capacity` tokens.
+ *   - Refills at `settings.refillRate` tokens/second, capped at `settings.capacity`.
  *   - Consumes 1 token per allowed request.
  *   - Returns 429 when the bucket is empty.
  */
 export function rateLimiter(req, res, next) {
+  const { capacity, refillRate } = settings;
   const key = req.ip;
   const now = Date.now() / 1000; // seconds
 
@@ -72,9 +96,9 @@ export function rateLimiter(req, res, next) {
 
 /**
  * Peek at a bucket's current token count without mutating it.
- * Useful for status endpoints.
  */
 export function peekBucket(ip) {
+  const { capacity, refillRate } = settings;
   const bucket = buckets.get(ip);
 
   if (!bucket) {
@@ -110,8 +134,8 @@ export function getStats() {
 setInterval(() => {
   const now = Date.now() / 1000;
   for (const [key, bucket] of buckets) {
-    if (now - bucket.lastRefill > staleTTL) {
+    if (now - bucket.lastRefill > settings.staleTTL) {
       buckets.delete(key);
     }
   }
-}, cleanupInterval);
+}, config.rateLimit.cleanupInterval);

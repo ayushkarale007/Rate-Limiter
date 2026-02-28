@@ -1,15 +1,11 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import {
-  LayoutDashboard,
-  Zap,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { LayoutDashboard, Zap, Settings2, ChevronLeft, ChevronRight } from "lucide-react";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/load-testing", label: "Load Testing", icon: Zap },
+  { to: "/configuration", label: "Configuration", icon: Settings2 },
 ];
 
 export default function Sidebar({ collapsed, onToggle }) {
