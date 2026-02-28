@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
-import { Menu, Settings, User } from "lucide-react";
+import { Menu } from "lucide-react";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
-import Configuration from "./pages/Configuration";
 import LoadTesting from "./pages/LoadTesting";
-import APIKeys from "./pages/APIKeys";
+import Configuration from "./pages/Configuration";
 
 export default function App() {
   const [collapsed, setCollapsed] = useState(false);
@@ -13,7 +12,10 @@ export default function App() {
   return (
     <div className="flex min-h-screen bg-gray-50">
       {/* Sidebar */}
-      <Sidebar collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
+      <Sidebar
+        collapsed={collapsed}
+        onToggle={() => setCollapsed(!collapsed)}
+      />
 
       {/* Main content */}
       <div
@@ -35,12 +37,9 @@ export default function App() {
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <button className="p-2 rounded-lg hover:bg-gray-100 text-gray-400 cursor-pointer">
-              <Settings size={16} />
-            </button>
-            <button className="p-2 rounded-lg hover:bg-gray-100 text-gray-400 cursor-pointer">
-              <User size={16} />
-            </button>
+            <span className="text-xs text-gray-400">
+              Token Bucket · In-Memory
+            </span>
           </div>
         </header>
 
@@ -48,9 +47,8 @@ export default function App() {
         <main className="p-6 lg:p-8 max-w-[1200px]">
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/configuration" element={<Configuration />} />
             <Route path="/load-testing" element={<LoadTesting />} />
-            <Route path="/api-keys" element={<APIKeys />} />
+            <Route path="/configuration" element={<Configuration />} />
           </Routes>
         </main>
       </div>
