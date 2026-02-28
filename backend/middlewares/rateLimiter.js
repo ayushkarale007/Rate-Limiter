@@ -5,6 +5,15 @@ const { capacity, refillRate, cleanupInterval, staleTTL } = config.rateLimit;
 // ─── In-memory bucket store ──────────────────────────────────────────────────
 const buckets = new Map();
 
+// ─── Request stats ───────────────────────────────────────────────────────────
+const stats = {
+  totalAllowed: 0,
+  totalRejected: 0,
+  recentLog: [], // last N request outcomes { time, status }
+};
+
+const MAX_LOG_SIZE = 50;
+
 /**
  * Rate-limiter middleware using the Token Bucket algorithm.
  *
@@ -37,6 +46,9 @@ export function rateLimiter(req, res, next) {
   // Allow or reject
   if (bucket.tokens >= 1) {
     bucket.tokens -= 1;
+    stats.totalAllowed++;
+    stats.recentLog.push({ time: Date.now(), status: 200 });
+    if (stats.recentLog.length > MAX_LOG_SIZE) stats.recentLog.shift();
     // Attach bucket info so routes can expose it
     req.rateLimitInfo = {
       remaining: Math.floor(bucket.tokens),
@@ -46,6 +58,9 @@ export function rateLimiter(req, res, next) {
     next();
   } else {
     const retryAfter = Math.ceil((1 - bucket.tokens) / refillRate);
+    stats.totalRejected++;
+    stats.recentLog.push({ time: Date.now(), status: 429 });
+    if (stats.recentLog.length > MAX_LOG_SIZE) stats.recentLog.shift();
     res.set("Retry-After", String(retryAfter));
     return res.status(429).json({
       success: false,
@@ -77,6 +92,17 @@ export function peekBucket(ip) {
     tokens: Math.floor(currentTokens),
     capacity,
     refillRate,
+  };
+}
+
+/**
+ * Return aggregate request stats for the dashboard.
+ */
+export function getStats() {
+  return {
+    totalAllowed: stats.totalAllowed,
+    totalRejected: stats.totalRejected,
+    recentLog: stats.recentLog,
   };
 }
 

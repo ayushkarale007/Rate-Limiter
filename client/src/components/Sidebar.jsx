@@ -2,19 +2,14 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
-  Settings2,
   Zap,
-  KeyRound,
   ChevronLeft,
   ChevronRight,
-  Menu,
 } from "lucide-react";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/configuration", label: "Configuration", icon: Settings2 },
   { to: "/load-testing", label: "Load Testing", icon: Zap },
-  //{ to: "/api-keys", label: "API Keys", icon: KeyRound },
 ];
 
 export default function Sidebar({ collapsed, onToggle }) {
