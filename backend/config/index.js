@@ -8,10 +8,10 @@ const config = {
 
   // Token Bucket settings
   rateLimit: {
-    capacity: 10,            // max tokens (burst size)
-    refillRate: 10 / 60,     // tokens added per second (10 per minute)
+    capacity: 10, // max tokens (burst size)
+    refillRate: 10 / 60, // tokens added per second (10 per minute)
     cleanupInterval: 60_000, // ms – how often to sweep stale buckets
-    staleTTL: 120,           // seconds – bucket considered stale after this
+    staleTTL: 120, // seconds – bucket considered stale after this
   },
 };
 

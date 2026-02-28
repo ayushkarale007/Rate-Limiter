@@ -11,7 +11,7 @@ app.use(
   cors({
     origin: config.clientOrigin,
     methods: ["GET", "POST"],
-  })
+  }),
 );
 
 app.use(express.json());

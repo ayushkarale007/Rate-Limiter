@@ -68,7 +68,10 @@ export function peekBucket(ip) {
 
   const now = Date.now() / 1000;
   const elapsed = now - bucket.lastRefill;
-  const currentTokens = Math.min(capacity, bucket.tokens + elapsed * refillRate);
+  const currentTokens = Math.min(
+    capacity,
+    bucket.tokens + elapsed * refillRate,
+  );
 
   return {
     tokens: Math.floor(currentTokens),
