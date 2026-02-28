@@ -1,0 +1,88 @@
+import config from "../config/index.js";
+
+const { capacity, refillRate, cleanupInterval, staleTTL } = config.rateLimit;
+
+// ─── In-memory bucket store ──────────────────────────────────────────────────
+const buckets = new Map();
+
+/**
+ * Rate-limiter middleware using the Token Bucket algorithm.
+ *
+ * Each client IP gets a bucket that:
+ *   - Starts with `capacity` tokens.
+ *   - Refills at `refillRate` tokens/second, capped at `capacity`.
+ *   - Consumes 1 token per allowed request.
+ *   - Returns 429 when the bucket is empty.
+ */
+export function rateLimiter(req, res, next) {
+  const key = req.ip;
+  const now = Date.now() / 1000; // seconds
+
+  // Create a new bucket for first-time visitors
+  if (!buckets.has(key)) {
+    buckets.set(key, {
+      tokens: capacity,
+      lastRefill: now,
+    });
+  }
+
+  const bucket = buckets.get(key);
+
+  // Refill tokens based on elapsed time
+  const elapsed = now - bucket.lastRefill;
+  const tokensToAdd = elapsed * refillRate;
+  bucket.tokens = Math.min(capacity, bucket.tokens + tokensToAdd);
+  bucket.lastRefill = now;
+
+  // Allow or reject
+  if (bucket.tokens >= 1) {
+    bucket.tokens -= 1;
+    // Attach bucket info so routes can expose it
+    req.rateLimitInfo = {
+      remaining: Math.floor(bucket.tokens),
+      limit: capacity,
+      retryAfterSec: null,
+    };
+    next();
+  } else {
+    const retryAfter = Math.ceil((1 - bucket.tokens) / refillRate);
+    res.set("Retry-After", String(retryAfter));
+    return res.status(429).json({
+      success: false,
+      message: "Too Many Requests — rate limit exceeded",
+      retryAfterSec: retryAfter,
+    });
+  }
+}
+
+/**
+ * Peek at a bucket's current token count without mutating it.
+ * Useful for status endpoints.
+ */
+export function peekBucket(ip) {
+  const bucket = buckets.get(ip);
+
+  if (!bucket) {
+    return { tokens: capacity, capacity, refillRate };
+  }
+
+  const now = Date.now() / 1000;
+  const elapsed = now - bucket.lastRefill;
+  const currentTokens = Math.min(capacity, bucket.tokens + elapsed * refillRate);
+
+  return {
+    tokens: Math.floor(currentTokens),
+    capacity,
+    refillRate,
+  };
+}
+
+// ─── Cleanup stale buckets periodically ──────────────────────────────────────
+setInterval(() => {
+  const now = Date.now() / 1000;
+  for (const [key, bucket] of buckets) {
+    if (now - bucket.lastRefill > staleTTL) {
+      buckets.delete(key);
+    }
+  }
+}, cleanupInterval);
